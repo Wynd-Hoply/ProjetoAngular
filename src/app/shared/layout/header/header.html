@@ -106,7 +106,9 @@
       }
     </div>
 
-    <button mat-button routerLink="/builds">Minhas Builds</button>
+    @if (authService.isAuthenticated()) {
+      <button mat-button routerLink="/builds">Minhas Builds</button>
+    }
 
 
     
@@ -169,7 +171,9 @@
         </div>
       </div>
 
-      <a class="mobile-nav__link" routerLink="/builds" (click)="closeMobileMenu()">Minhas Builds</a>
+      @if (authService.isAuthenticated()) {
+        <a class="mobile-nav__link" routerLink="/builds" (click)="closeMobileMenu()">Minhas Builds</a>
+      }
 
       <div class="mobile-cep">
         <p class="mobile-nav__group-title">Consultar entrega</p>

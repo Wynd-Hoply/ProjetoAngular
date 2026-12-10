@@ -14,10 +14,11 @@ describe('Header', () => {
   let fixture: ComponentFixture<Header>;
 
   const mockDialog = { open: vi.fn() } as unknown as MatDialog;
+  const isAuthenticated = vi.fn(() => false);
   const mockAuth = {
     logout: vi.fn(),
     isAdmin: () => false,
-    isAuthenticated: () => false,
+    isAuthenticated,
     currentUser: () => null,
   } as unknown as AuthService;
   const mockTheme = {
@@ -44,6 +45,19 @@ describe('Header', () => {
 
   it('deve ser criado', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('exibe Minhas Builds somente para usuários autenticados', async () => {
+    const buildsLinks = () =>
+      Array.from(fixture.nativeElement.querySelectorAll('[routerlink="/builds"]'));
+
+    expect(buildsLinks()).toHaveLength(0);
+
+    isAuthenticated.mockReturnValue(true);
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    expect(buildsLinks()).toHaveLength(2);
   });
 
   it('deve alternar o menu de peças', () => {
